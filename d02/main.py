@@ -25,5 +25,26 @@ def total_distance(program: str) -> int:
     return distance
 
 
+def maximum_distance(program: str) -> int:
+    remaining = [0] * len(pattern)
+    for instruction in program:
+        remaining[pattern.index(instruction)] += 1
+
+    position = 0
+    distance = 0
+
+    for _ in program:
+        for steps in range(len(pattern), 0, -1):
+            target = (position + steps) % len(pattern)
+            if remaining[target]:
+                remaining[target] -= 1
+                position = target
+                distance += steps
+                break
+
+    return distance
+
+
 if __name__ == "__main__":
     print(total_distance(input))
+    print(maximum_distance(input))
